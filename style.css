@@ -1,0 +1,47 @@
+/* الألوان: فاتح وداكن */
+:root{color-scheme:light;--bg:#f1f5f9;--card:#fff;--ink:#0f1e3a;--mute:#64748b;--line:#e2e8f0;--navy:#14294f;--gold:#c99a2e;--goldbg:#fbf3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1120;--card:#151e31;--ink:#e8edf7;--mute:#94a3b8;--line:#26324a;--goldbg:#33290f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1120;--card:#151e31;--ink:#e8edf7;--mute:#94a3b8;--line:#26324a;--goldbg:#33290f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:12px}
+/* عناصر عامة */
+input,select,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0;cursor:pointer}
+input:not([type=file]){cursor:text}
+.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+.danger{color:#c0392b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0f1e3a12}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}.grow{flex:1}
+/* الهيدر */
+header{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:4px solid var(--gold)}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}header p{margin:0;color:var(--mute);font-size:.85rem}
+header .grow{min-width:0}
+.back{font-size:1.5rem;text-decoration:none;color:var(--gold)}
+.stats{color:var(--mute);font-size:.9rem;margin:10px 4px}.stats b{color:var(--ink)}
+/* قايمة العمال */
+#list{display:grid;gap:10px;grid-template-columns:1fr}
+.worker{padding:10px}
+.who{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-weight:700}
+.who .grow{min-width:0;overflow-wrap:anywhere}
+.face{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;object-fit:cover}
+.badge{font-size:.75rem;padding:1px 10px;border-radius:99px;background:var(--goldbg);white-space:nowrap}
+.badge.yes{background:#1d7a52;color:#fff}.badge.no{background:#b23a3a;color:#fff}
+.actions{display:flex;gap:6px;margin-top:8px}.actions>*{flex:1;text-align:center;text-decoration:none;font-size:.85rem;padding:4px}
+.empty{color:var(--mute);text-align:center;padding:24px;grid-column:1/-1}
+/* صفحة العامل */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.tiles div{padding:8px;text-align:center;color:var(--mute);border-top:3px solid var(--gold)}
+.tiles i{display:block;font-style:normal;font-size:1.4rem}.tiles b{display:block;color:var(--ink);font-size:1.25rem}
+.days{display:grid;gap:8px;margin-top:10px;grid-template-columns:1fr}
+.day{padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.day span{grid-column:1/-1;font-weight:600;font-size:.9rem;color:var(--mute)}
+.day.week{border:2px solid var(--gold)}
+.day button{padding:6px 2px;font-size:.9rem}
+.day .yes{background:#1d7a52;color:#fff}.day .no{background:#b23a3a;color:#fff}
+.day .night{background:#1e63d6;color:#fff}.day .pay{background:var(--gold);color:#0f1e3a}
+.total{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:2px 12px 10px;margin-bottom:10px;border-inline-start:5px solid var(--gold);flex-wrap:wrap}.total .row{flex-wrap:wrap}
+/* الحركة */
+@media(prefers-reduced-motion:no-preference){button,.btn,.worker,.tiles div,.face,header .logo{transition:transform .2s,box-shadow .2s}
+button:hover,.btn:hover,.tiles div:hover,.worker:hover{transform:translateY(-2px)}.worker:hover{box-shadow:0 8px 18px #0f1e3a22}
+.worker:hover .face,header .logo:hover{transform:scale(1.05)}button:active{transform:scale(.96)}}
+header.brand{flex-direction:column;text-align:center;gap:6px}.logo{width:min(120px,40%);background:#fff;border-radius:16px;padding:6px}
